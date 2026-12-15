@@ -410,7 +410,8 @@ body.school #left,body.school #mini,body.school #hint,body.school #mission,body.
 
 .sc-row2{display:grid;gap:3px}.sc-row2>b{font-size:13px;font-weight:800}
 .sc-dots button{padding:5px 6px}.sc-dots button img{display:block;width:30px;height:30px}
-.sc-make #sc-prev{flex:0 0 170px;height:170px}
+.sc-make #sc-prev{flex:0 0 170px;width:170px;height:170px;align-self:center}
+@media (max-width:700px){ .sc-make .sc-form{align-self:stretch} }
 
 #sc-tap{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #sc-hint{position:absolute;left:50%;bottom:136px;transform:translateX(-50%);background:rgba(255,255,255,.95);border-radius:999px;padding:6px 18px;font-size:15px;font-weight:700;color:#4a2f1c;white-space:nowrap;pointer-events:none;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
@@ -469,3 +470,38 @@ body.school #left,body.school #mini,body.school #hint,body.school #mission,body.
 .sc-ffoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;min-height:64px}
 .sc-ffoot .sc-go{width:auto;min-width:200px;margin:0}
 @media (max-height:480px){ .sc-fyou{padding:4px 18px;border-radius:16px} .sc-fin-in{gap:4px} }
+
+/* landscape-only: cover the game while a touch phone is held upright */
+#rotate{display:none}
+@media (pointer:coarse) and (orientation:portrait){
+  #rotate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    background:#1a0e0a;color:#fff1e0;font-family:var(--pop,sans-serif);text-align:center;padding:24px;pointer-events:auto;touch-action:none}
+}
+#rotate .rt-phone{width:46px;height:80px;border:5px solid #ffd43b;border-radius:10px;animation:rt-turn 2.4s ease-in-out infinite}
+#rotate .rt-main{font-size:22px;font-weight:800;line-height:1.5}
+#rotate .rt-sub{font-size:16px;color:#e3c3a6}
+@keyframes rt-turn{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){#rotate .rt-phone{animation:none;transform:rotate(-90deg)}}
+/* more below: small down-arrow with a soft fade at the bottom edge of a scrolling panel */
+#sc-panel.more::after,#quiz.more::after{content:"\25BC";position:sticky;bottom:-20px;display:block;height:34px;margin:-34px -22px 0;
+  line-height:40px;text-align:center;font-size:13px;color:#d9650a;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,0),#fff 75%)}
+#quiz.more::after{bottom:-18px;margin:-34px -18px 0}
+/* short landscape phones: keep the title buttons on screen, keep the corner buttons clear of panels and tappable during talk */
+@media (max-height:500px){
+  #titlecard{gap:8px;padding:10px}
+  #titlecard h1{font-size:clamp(32px,13vh,64px)}
+  #startbtn{min-height:48px;margin-top:2px}
+  #sc-panel:not(.low){top:calc(50% + 22px);max-height:calc(100% - 76px)}
+}
+#sc-top{z-index:40}
+/* narrow screens (iPhone SE landscape etc.): panel and tray must fit inside the width with their padding */
+@media (max-width:700px){
+  #sc-panel{box-sizing:border-box;width:calc(100vw - 24px);padding:14px 16px 16px}
+  #sc-tray{box-sizing:border-box;max-width:calc(100vw - 16px);padding:8px;gap:5px}
+  #sc-tray .sc-it{flex:1 1 0;min-width:0;font-size:12px;padding:6px 2px 5px}
+  #sc-tray .sc-it img{width:40px;height:40px}
+  #sc-tray .sc-tinfo{padding:0 2px}
+  #sc-tray .sc-go{padding:0 10px;font-size:14px}
+}
+@media (max-height:500px){ #sc-panel{box-sizing:border-box} }
